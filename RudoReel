@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUDO REEL</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0b10;
+    --bg2: #13111a;
+    --bg3: #1c1927;
+    --fg: #e8e3f0;
+    --fg2: #9a93b0;
+    --fg3: #5a5470;
+    --accent: #8b7fff;
+    --accent2: #4ecfaa;
+    --accent3: #c084f5;
+    --border: rgba(139,127,255,0.15);
+    --border2: rgba(139,127,255,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    overflow-x: hidden;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    position: relative;
+    height: 520px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 48px;
+    margin: 0 -24px 80px;
+    overflow: hidden;
+    background: var(--bg2);
+  }
+
+  .cover-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 30%, rgba(139,127,255,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 20% 70%, rgba(78,207,170,0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 40% at 60% 80%, rgba(192,132,245,0.12) 0%, transparent 60%);
+  }
+
+  .cover-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(139,127,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139,127,255,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .cover-waveform {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 160px;
+    opacity: 0.15;
+  }
+
+  .cover-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    z-index: 1;
+  }
+
+  .cover-title {
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    z-index: 1;
+    max-width: 600px;
+  }
+
+  .cover-title span {
+    color: var(--accent);
+  }
+
+  .cover-meta {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 24px;
+    z-index: 1;
+  }
+
+  .cover-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--fg3);
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+
+  .cover-tag.accent {
+    color: var(--accent2);
+    border-color: rgba(78,207,170,0.25);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    margin-bottom: 80px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border2);
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg2);
+  }
+
+  /* ── INTRO ── */
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .intro-body {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--fg2);
+  }
+
+  .intro-body strong {
+    color: var(--fg);
+    font-weight: 400;
+  }
+
+  .meta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .meta-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border2);
+  }
+
+  .meta-key {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg3);
+  }
+
+  .meta-val {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--fg);
+    text-align: right;
+  }
+
+  /* ── FRAMES ── */
+  .frames-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 8px;
+  }
+
+  .frame {
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16/9;
+  }
+
+  .frame.large {
+    grid-row: span 2;
+    aspect-ratio: unset;
+    min-height: 320px;
+  }
+
+  .frame-placeholder {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--fg3);
+    letter-spacing: 0.1em;
+    z-index: 1;
+  }
+
+  .frame-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    pointer-events: none;
+  }
+
+  .frame-corner {
+    position: absolute;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--fg3);
+    letter-spacing: 0.08em;
+  }
+
+  .frame-corner.tl { top: 12px; left: 12px; }
+  .frame-corner.br { bottom: 12px; right: 12px; }
+
+  /* ── WORKFLOW ── */
+  .workflow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border2);
+    border: 1px solid var(--border2);
+  }
+
+  .step {
+    background: var(--bg);
+    padding: 28px 20px;
+    position: relative;
+  }
+
+  .step::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .step:hover::before { opacity: 1; }
+
+  .step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .step-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--fg);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+
+  .step-desc {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--fg3);
+    line-height: 1.7;
+  }
+
+  /* ── SFX ── */
+  .sfx-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .sfx-body {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--fg2);
+    line-height: 1.9;
+  }
+
+  .sfx-body strong {
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .sfx-layers {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .layer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-left: 2px solid transparent;
+    transition: border-left-color 0.2s;
+  }
+
+  .layer:hover { border-left-color: var(--accent); }
+  .layer:nth-child(2):hover { border-left-color: var(--accent2); }
+  .layer:nth-child(3):hover { border-left-color: var(--accent3); }
+
+  .layer-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .lb {
+    width: 3px;
+    border-radius: 1px;
+  }
+
+  .layer-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--fg2);
+    flex: 1;
+  }
+
+  .layer-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--fg3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── WAVEFORM ── */
+  .waveform-section {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    padding: 28px;
+  }
+
+  .wf-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--fg3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .wf-label span { color: var(--accent2); }
+
+  .waveform-viz {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 80px;
+  }
+
+  .wf-bar {
+    flex: 1;
+    border-radius: 1px;
+    opacity: 0.75;
+  }
+
+  /* ── MIX & MASTER ── */
+  .mix-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .mix-body {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--fg2);
+    line-height: 1.9;
+  }
+
+  .mix-body strong {
+    color: var(--fg);
+    font-weight: 400;
+  }
+
+  .specs {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-self: start;
+  }
+
+  .spec-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border2);
+    gap: 16px;
+  }
+
+  .spec-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg3);
+  }
+
+  .spec-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--accent2);
+    text-align: right;
+  }
+
+  /* ── QUOTE ── */
+  .quote-block {
+    border-left: 2px solid var(--accent);
+    padding: 24px 32px;
+    background: var(--bg2);
+    margin: 48px 0;
+    position: relative;
+  }
+
+  .quote-text {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--fg);
+    letter-spacing: -0.01em;
+    font-style: italic;
+  }
+
+  .quote-text em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  /* ── TOOLS ── */
+  .tools-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tool-chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    padding: 7px 16px;
+    border: 1px solid var(--border);
+    color: var(--fg2);
+    letter-spacing: 0.06em;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .tool-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(139,127,255,0.06);
+  }
+
+  .tool-chip.primary {
+    border-color: rgba(139,127,255,0.35);
+    color: var(--accent);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-left {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--fg3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .footer-right {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--fg3);
+    letter-spacing: 0.1em;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ COVER ══ -->
+<div class="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-grid"></div>
+  <svg class="cover-waveform" viewBox="0 0 960 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 80 Q20 40 40 75 Q60 105 80 50 Q100 15 120 70 Q140 115 160 45 Q180 5 200 65 Q220 110 240 38 Q260 0 280 72 Q300 118 320 42 Q340 2 360 80 Q380 118 400 52 Q420 8 440 75 Q460 112 480 40 Q500 5 520 78 Q540 115 560 44 Q580 0 600 70 Q620 118 640 48 Q660 8 680 82 Q700 118 720 50 Q740 12 760 78 Q780 112 800 45 Q820 5 840 72 Q860 115 880 50 Q900 15 920 75 Q940 105 960 60 L960 160 L0 160Z" fill="#8b7fff" opacity="0.6"/>
+    <path d="M0 100 Q30 70 60 90 Q90 108 120 68 Q150 40 180 88 Q210 115 240 72 Q270 38 300 95 Q330 118 360 78 Q390 48 420 98 Q450 118 480 82 Q510 52 540 100 Q570 118 600 88 Q630 65 660 100 Q690 118 720 88 Q750 65 780 100 Q810 118 840 85 Q870 60 900 95 Q930 115 960 88 L960 160 L0 160Z" fill="#4ecfaa" opacity="0.3"/>
+  </svg>
+  <p class="cover-label">// Sound Design · Audio Post</p>
+  <h1 class="cover-title">RUDO REEL</h1>
+  <!-- <div class="cover-meta">
+    <span class="cover-tag">SFX Design</span>
+    <span class="cover-tag accent">Mixing & Mastering</span>
+    <span class="cover-tag">Ambient / Experimental</span>
+  </div> -->
+</div>
+
+
+<!-- ══ 01 — INTRO ══ -->
+<section>
+  <div class="section-header">
+    <span class="section-num">// 01</span>
+    <span class="section-title"></span>
+  </div>
+  <div class="intro-grid">
+    <p class="intro-body">
+      My friends at Rudo Company are celebrating their 10th anyversary with the release of their <strong>Rudo Reel</strong>.<br><br>
+      I was asked to create the sound design for the intro and the robot voice, and was also in charge of the final mixing and mastering.<br><br>
+      The soundtrack was composed by Julián Principe. 
+    </p>
+    <div class="meta-list">
+      <div class="meta-item">
+        <span class="meta-key">Rol</span>
+        <span class="meta-val">Sound Designer</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-key">Área</span>
+        <span class="meta-val">SFX · Mezcla · Masterización</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-key">Formato</span>
+        <span class="meta-val">Motion graphics experimental</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-key">Tono</span>
+        <span class="meta-val">Abstracto / Onírico / Ambient</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-key">Año</span>
+        <span class="meta-val">2025</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ 02 — FRAMES ══ -->
+<section>
+  <div class="section-header">
+    <span class="section-num">// 02</span>
+    <span class="section-title">La pieza visual</span>
+  </div>
+  <div class="frames-grid">
+    <div class="frame large">
+      <div class="frame-orb" style="width:200px;height:200px;background:#8b7fff;top:20px;right:-40px;opacity:0.15;"></div>
+      <div class="frame-orb" style="width:150px;height:150px;background:#4ecfaa;bottom:-30px;left:20px;opacity:0.12;"></div>
+      <span class="frame-placeholder">frame 01 — escena principal</span>
+      <span class="frame-corner tl">00:00:00</span>
+      <span class="frame-corner br">1920 × 1080</span>
+    </div>
+    <div class="frame">
+      <div class="frame-orb" style="width:100px;height:100px;background:#c084f5;top:-20px;right:-10px;opacity:0.18;"></div>
+      <span class="frame-placeholder">frame 02</span>
+      <span class="frame-corner tl">00:00:12</span>
+    </div>
+    <div class="frame">
+      <div class="frame-orb" style="width:100px;height:100px;background:#8b7fff;bottom:-20px;left:10px;opacity:0.15;"></div>
+      <span class="frame-placeholder">frame 03</span>
+      <span class="frame-corner tl">00:00:28</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ 03 — WORKFLOW ══ -->
+<section>
+  <div class="section-header">
+    <span class="section-num">// 03</span>
+    <span class="section-title">Proceso de trabajo</span>
+  </div>
+  <div class="workflow">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Análisis visual</div>
+      <p class="step-desc">Estudio del ritmo, movimiento y atmósfera de la pieza. Spotting de eventos clave.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Diseño de SFX</div>
+      <p class="step-desc">Creación y síntesis de efectos desde cero. Grabación de campo y procesamiento.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Mezcla</div>
+      <p class="step-desc">Balanceo de capas, automatizaciones y posicionamiento espacial en el mix.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Masterización</div>
+      <p class="step-desc">Ajuste de dinámica, LUFS y compatibilidad con múltiples sistemas de escucha.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ 04 — SFX ══ -->
+<section>
+  <div class="section-header">
+    <span class="section-num">// 04</span>
+    <span class="section-title">Diseño de efectos de sonido</span>
+  </div>
+  <div class="sfx-layout">
+    <p class="sfx-body">
+      Cada efecto fue diseñado desde cero usando <strong>síntesis granular</strong> y procesamiento de grabaciones de campo. Se evitó el uso de librerías sonoras genéricas para mantener coherencia con el universo onírico de la pieza.<br><br>
+      El trabajo se organizó en tres capas principales que conviven sin anularse: una <strong>textura de base</strong> continua, una capa de <strong>eventos puntuales</strong> sincronizados a la imagen, y una tercera capa de <strong>atmósfera difusa</strong> que envuelve al espectador.
+    </p>
+    <div class="sfx-layers">
+      <div class="layer">
+        <div class="layer-bars" id="bars1"></div>
+        <span class="layer-name">Textura base</span>
+        <span class="layer-tag">Continuous</span>
+      </div>
+      <div class="layer">
+        <div class="layer-bars" id="bars2"></div>
+        <span class="layer-name">Eventos puntuales</span>
+        <span class="layer-tag">Transient</span>
+      </div>
+      <div class="layer">
+        <div class="layer-bars" id="bars3"></div>
+        <span class="layer-name">Atmósfera difusa</span>
+        <span class="layer-tag">Ambient</span>
+      </div>
+      <div class="layer">
+        <div class="layer-bars" id="bars4"></div>
+        <span class="layer-name">Subarmónicos</span>
+        <span class="layer-tag">Sub</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="waveform-section" style="margin-top: 32px;">
+    <div class="wf-label">
+      <span>Waveform — capa de textura ambiental</span>
+      <span>stereo · 48kHz · 32bit</span>
+    </div>
+    <div class="waveform-viz" id="waveform"></div>
+  </div>
+</section>
+
+
+<!-- ══ QUOTE ══ -->
+<div class="quote-block">
+  <p class="quote-text">
+    "El silencio <em>diseñado</em> tiene tanto peso como cualquier elemento sonoro explícito. La ausencia de sonido es una herramienta, no una omisión."
+  </p>
+</div>
+
+
+<!-- ══ 05 — MIX & MASTER ══ -->
+<section>
+  <div class="section-header">
+    <span class="section-num">// 05</span>
+    <span class="section-title">Mezcla y masterización</span>
+  </div>
+  <div class="mix-grid">
+    <p class="mix-body">
+      La mezcla priorizó la <strong>tridimensionalidad del espacio sonoro</strong>. Se trabajó con reverbs convolutivas para dar profundidad y longitud a las colas de los efectos, y se automatizó el volumen en función de los cambios de densidad visual de la animación.<br><br>
+      Se aplicó un compresor multibanda en el bus principal para controlar los transientes sin reducir la sensación de amplitud. La cadena de masterización fue mínima por diseño: <strong>menos procesamiento, más espacio</strong>.
+    </p>
+    <div class="specs">
+      <div class="spec-item">
+        <span class="spec-label">Target LUFS</span>
+        <span class="spec-val">–16 LUFS integrado</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">Rango dinámico</span>
+        <span class="spec-val">DR 12</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">True Peak</span>
+        <span class="spec-val">–1 dBTP</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">Sample Rate</span>
+        <span class="spec-val">48 kHz / 32-bit</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">Formato entrega</span>
+        <span class="spec-val">WAV + AAC 320k</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ 06 — TOOLS ══ -->
+<section>
+  <div class="section-header">
+    <span class="section-num">// 06</span>
+    <span class="section-title">Herramientas utilizadas</span>
+  </div>
+  <div class="tools-wrap">
+    <span class="tool-chip primary">DAW principal</span>
+    <span class="tool-chip primary">Síntesis granular</span>
+    <span class="tool-chip">Grabación de campo</span>
+    <span class="tool-chip">Reverb convolutiva</span>
+    <span class="tool-chip">Procesamiento espectral</span>
+    <span class="tool-chip">Compresor multibanda</span>
+    <span class="tool-chip">Análisis LUFS</span>
+    <span class="tool-chip">Edición de audio</span>
+  </div>
+  <p style="font-family: 'DM Mono', monospace; font-size: 12px; color: var(--fg3); margin-top: 16px; letter-spacing: 0.06em;">
+    // reemplazá las etiquetas con tu stack real: Ableton Live, Pro Tools, Reaper, iZotope RX, Spitfire, etc.
+  </p>
+</section>
+
+
+<!-- ══ FOOTER ══ -->
+<div class="footer">
+  <div class="footer-left">Sound Design · Motion Graphics · 2025</div>
+  <div class="footer-right">SFX — Mixing — Mastering</div>
+</div>
+
+
+<script>
+  function makeBars(id, count, color, pattern) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    for (let i = 0; i < count; i++) {
+      const b = document.createElement('div');
+      b.className = 'lb';
+      b.style.height = (pattern[i % pattern.length]) + 'px';
+      b.style.background = color;
+      b.style.opacity = '0.8';
+      el.appendChild(b);
+    }
+  }
+
+  makeBars('bars1', 18, '#8b7fff', [6,10,14,18,14,10,16,20,16,12,18,22,18,14,10,8,12,16]);
+  makeBars('bars2', 18, '#4ecfaa', [4,6,20,8,4,18,6,4,22,6,4,16,8,4,20,6,4,14]);
+  makeBars('bars3', 18, '#c084f5', [10,12,14,16,14,12,10,12,14,16,18,16,14,12,10,8,10,12]);
+  makeBars('bars4', 18, '#8b7fff', [20,18,16,14,12,10,12,14,16,18,20,18,16,14,12,10,12,14]);
+
+  const wf = document.getElementById('waveform');
+  const wfHeights = [8,14,22,30,18,35,28,42,55,38,60,52,45,58,62,50,44,57,63,48,40,52,60,55,38,44,50,42,30,22,18,28,35,22,15,10,18,25,32,28,20,15,12,18,24,20,14,10,8,12,20,28,36,28,20,14,10,18,28,40,52,44,38,50,58,44,36,28,20,14,10,8,14,22,30,22,14,10,6,10,16,24,18,12,8,6,10,14,20,16,12,8,6,10,18,28];
+  const wfColors = ['#8b7fff','#4ecfaa','#c084f5'];
+  wfHeights.forEach((h, i) => {
+    const b = document.createElement('div');
+    b.className = 'wf-bar';
+    b.style.height = h + 'px';
+    b.style.background = wfColors[i % 3];
+    wf.appendChild(b);
+  });
+</script>
+</body>
+</html>
